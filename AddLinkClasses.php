@@ -38,7 +38,8 @@ class AddLinkClasses {
 			// Get cats
 			$cats = array();
 			$dbr  = wfGetDB( DB_REPLICA );
-			$cl   = $dbr->tableName( 'categorylinks' );
+			//$cl   = $dbr->tableName( 'categorylinks' );
+			$cl   = 'categorylinks';
 			$id   = $title->getArticleID();
 			$res  = $dbr->select( $cl, 'cl_to', "cl_from = $id", __METHOD__, array( 'ORDER BY' => 'cl_sortkey' ) );
 			foreach ( $res as $row ) {
